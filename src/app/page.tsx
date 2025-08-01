@@ -136,9 +136,12 @@ export default function Home() {
         setFeverPatients(prevPatients => [...prevPatients, patient.patient_id]);
         result = 2;
       } else if(patient.temperature >= 99.6){
+        setFeverPatients(prevPatients => [...prevPatients, patient.patient_id]);
         result = 1;
       }
     }
+    //I was tempted to merge the calls to setFeverPatients here, based on the result value
+    //but I decided it would be more distracting than the duplicated single line
     return result;
   }
 
@@ -240,7 +243,9 @@ export default function Home() {
         </p>
       </div>
       <br/>
-      {/* Honestly, it just feels better to submit with a button */}
+      {/* Honestly, it just feels better to submit with a button 
+          It occurred to me that you could submit this BEFORE all requests and checks are complete
+          That would definitely be something that needs fixed */}
       <button onClick={submitAlertLists} className="button">Submit Alert Lists</button>
     </>
   );
