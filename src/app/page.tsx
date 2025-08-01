@@ -6,6 +6,7 @@ export default function Home() {
   const [dataIssues, setDataIssues] = useState<any[]>([]);
   const [highRiskPatients, setHighRiskPatients] = useState<any[]>([]);
   const [feverPatients, setFeverPatients] = useState<any[]>([]);
+  const [isDisabled, setIsDisabled] = useState(true);
   
   useEffect(() => {
     const MAX_RETRIES = 4;
@@ -47,6 +48,8 @@ export default function Home() {
         if (results.pagination?.hasNext) {
           //Calling the async function expression if there is more data remaining
           setTimeout(() => getPatients(), 1000);
+        } else{
+          setIsDisabled(false);
         }
 
         //All retries from the API call occurs here
@@ -197,6 +200,7 @@ export default function Home() {
 
   //The function call to submit the results from my code
   function submitAlertLists(){
+    setIsDisabled(true);
     const patientAlerts = {
       high_risk_patients: highRiskPatients,
       fever_patients: feverPatients,
@@ -243,10 +247,8 @@ export default function Home() {
         </p>
       </div>
       <br/>
-      {/* Honestly, it just feels better to submit with a button 
-          It occurred to me that you could submit this BEFORE all requests and checks are complete
-          That would definitely be something that needs fixed */}
-      <button onClick={submitAlertLists} className="button">Submit Alert Lists</button>
+      {/* Honestly, it just feels better to submit with a button */}
+      <button onClick={submitAlertLists} className="button" disabled={isDisabled}>Submit Alert Lists</button>
     </>
   );
 }
